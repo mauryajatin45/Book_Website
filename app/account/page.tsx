@@ -1,4 +1,4 @@
-// app/account/page.tsx
+// app/account/account.client.tsx
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -41,8 +41,6 @@ type Order = {
 
 type ShippingAddress = Order['address'];
 
-export const metadata = { title: 'My Account' };
-
 const ORDER_HISTORY_KEY = 'wiz-order-history';     // array of Order
 const LAST_ORDER_KEY = 'wiz-last-order';           // single Order (checkout success)
 const CHECKOUT_DATA_KEY = 'checkout-data';         // persist shipping/payment form
@@ -60,7 +58,7 @@ const defaultSettings: Settings = {
 
 type TabKey = 'overview' | 'orders' | 'addresses' | 'rewards' | 'settings';
 
-export default function AccountPage() {
+export default function AccountClient() {
   const [tab, setTab] = useState<TabKey>('overview');
   const [mounted, setMounted] = useState(false);
 
@@ -137,7 +135,7 @@ export default function AccountPage() {
 
   const rewardsLevel = useMemo(() => {
     // Simple tiers: 0 = New, 1 = Bronze (≥5 items), 2 = Silver (≥15), 3 = Gold (≥30)
-    if (totalItemsOrdered >= 30) return { tier: 'Gold', nextAt: null, base: 30 };
+    if (totalItemsOrdered >= 30) return { tier: 'Gold', nextAt: null as number | null, base: 30 };
     if (totalItemsOrdered >= 15) return { tier: 'Silver', nextAt: 30, base: 15 };
     if (totalItemsOrdered >= 5) return { tier: 'Bronze', nextAt: 15, base: 5 };
     return { tier: 'New', nextAt: 5, base: 0 };
@@ -181,7 +179,9 @@ export default function AccountPage() {
             {/* Profile summary */}
             <Card>
               <h2 className="font-semibold mb-1">Profile</h2>
-              <div className="text-sm text-muted">Signed in as: <span className="text-fg">Guest</span></div>
+              <div className="text-sm text-muted">
+                Signed in as: <span className="text-fg">Guest</span>
+              </div>
               <div className="text-xs text-muted mt-1">Auth connection coming later.</div>
             </Card>
 
@@ -189,9 +189,17 @@ export default function AccountPage() {
             <Card>
               <h2 className="font-semibold mb-3">Quick Stats</h2>
               <ul className="text-sm text-muted space-y-1">
-                <li>Orders: <span className="text-fg font-medium">{orders.length}</span></li>
-                <li>Items ordered: <span className="text-fg font-medium">{totalItemsOrdered}</span></li>
-                <li>Wishlist: <span className="text-fg font-medium">{mounted ? wishlistCount : '—'}</span></li>
+                <li>
+                  Orders: <span className="text-fg font-medium">{orders.length}</span>
+                </li>
+                <li>
+                  Items ordered:{' '}
+                  <span className="text-fg font-medium">{totalItemsOrdered}</span>
+                </li>
+                <li>
+                  Wishlist:{' '}
+                  <span className="text-fg font-medium">{mounted ? wishlistCount : '—'}</span>
+                </li>
               </ul>
             </Card>
 
@@ -199,9 +207,15 @@ export default function AccountPage() {
             <Card>
               <h2 className="font-semibold mb-3">Shortcuts</h2>
               <div className="flex flex-col gap-2 text-sm">
-                <Link className="underline" href="/shop">Browse books →</Link>
-                <Link className="underline" href="/wishlist">Open wishlist →</Link>
-                <Link className="underline" href="/cart">Go to cart →</Link>
+                <Link className="underline" href="/shop">
+                  Browse books →
+                </Link>
+                <Link className="underline" href="/wishlist">
+                  Open wishlist →
+                </Link>
+                <Link className="underline" href="/cart">
+                  Go to cart →
+                </Link>
               </div>
             </Card>
 
@@ -215,7 +229,9 @@ export default function AccountPage() {
                   <OrderList orders={orders.slice(0, 3)} compact />
                 )}
                 <div className="mt-4">
-                  <Button variant="outline" onClick={() => setTab('orders')}>View all orders</Button>
+                  <Button variant="outline" onClick={() => setTab('orders')}>
+                    View all orders
+                  </Button>
                 </div>
               </Card>
             </div>
@@ -241,7 +257,9 @@ export default function AccountPage() {
               <div className="flex items-center justify-between">
                 <h2 className="font-semibold">Primary Shipping Address</h2>
                 {!editingAddress ? (
-                  <Button variant="outline" onClick={() => setEditingAddress(true)}>Edit</Button>
+                  <Button variant="outline" onClick={() => setEditingAddress(true)}>
+                    Edit
+                  </Button>
                 ) : null}
               </div>
 
@@ -251,10 +269,15 @@ export default function AccountPage() {
                   <div>{address.line1 || '—'}</div>
                   {address.line2 ? <div>{address.line2}</div> : null}
                   <div>
-                    {(address.city || '—')}, {(address.state || '—')} {(address.postalCode || '')}
+                    {(address.city || '—')}, {(address.state || '—')}{' '}
+                    {(address.postalCode || '')}
                   </div>
                   <div>{address.country || '—'}</div>
-                  {(address.email || address.phone) && <div className="pt-2">{address.email} {address.phone ? '• ' + address.phone : ''}</div>}
+                  {(address.email || address.phone) && (
+                    <div className="pt-2">
+                      {address.email} {address.phone ? '• ' + address.phone : ''}
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -273,14 +296,18 @@ export default function AccountPage() {
                       <label className="block text-sm text-fg mb-1">{label}</label>
                       <input
                         value={(address as any)[key] ?? ''}
-                        onChange={(e) => setAddress({ ...address, [key]: e.target.value } as ShippingAddress)}
+                        onChange={(e) =>
+                          setAddress({ ...address, [key]: e.target.value } as ShippingAddress)
+                        }
                         className="w-full bg-white text-black border border-card-border rounded px-3 py-2"
                       />
                     </div>
                   ))}
                   <div className="sm:col-span-2 flex items-center gap-2">
                     <Button onClick={saveAddress}>Save</Button>
-                    <Button variant="outline" onClick={() => setEditingAddress(false)}>Cancel</Button>
+                    <Button variant="outline" onClick={() => setEditingAddress(false)}>
+                      Cancel
+                    </Button>
                   </div>
                 </div>
               )}
@@ -289,7 +316,8 @@ export default function AccountPage() {
             <Card>
               <h2 className="font-semibold mb-3">Notes</h2>
               <div className="text-sm text-muted">
-                Address is stored locally (browser only) until you connect real authentication and a backend.
+                Address is stored locally (browser only) until you connect real authentication and a
+                backend.
               </div>
             </Card>
           </section>
@@ -309,7 +337,9 @@ export default function AccountPage() {
                     width: `${Math.min(
                       100,
                       rewardsLevel.nextAt
-                        ? ((totalItemsOrdered - rewardsLevel.base) / (rewardsLevel.nextAt - rewardsLevel.base)) * 100
+                        ? ((totalItemsOrdered - rewardsLevel.base) /
+                            (rewardsLevel.nextAt - rewardsLevel.base)) *
+                            100
                         : 100
                     ).toFixed(0)}%`,
                   }}
@@ -318,7 +348,16 @@ export default function AccountPage() {
               <div className="text-xs text-muted mt-2">
                 Tier: <span className="text-fg font-medium">{rewardsLevel.tier}</span>
                 {rewardsLevel.nextAt
-                  ? ` — ${Math.max(0, rewardsLevel.nextAt - totalItemsOrdered)} items to ${rewardsLevel.nextAt === 5 ? 'Bronze' : rewardsLevel.nextAt === 15 ? 'Silver' : 'Gold'}`
+                  ? ` — ${Math.max(
+                      0,
+                      rewardsLevel.nextAt - totalItemsOrdered
+                    )} items to ${
+                      rewardsLevel.nextAt === 5
+                        ? 'Bronze'
+                        : rewardsLevel.nextAt === 15
+                        ? 'Silver'
+                        : 'Gold'
+                    }`
                   : ' — Top tier reached 🎉'}
               </div>
             </Card>
@@ -453,25 +492,40 @@ function OrderList({ orders, compact = false }: { orders: Order[]; compact?: boo
               {o.method === 'upi' ? 'UPI' : o.method === 'card' ? 'Card' : 'COD'}
             </div>
             <div className="flex items-center gap-2">
-              <Link href="/shop" className="text-sm underline">Reorder</Link>
+              <Link href="/shop" className="text-sm underline">
+                Reorder
+              </Link>
             </div>
           </div>
 
           {!compact && (
             <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {o.items.map((it) => (
-                <li key={it.id} className="flex items-center gap-3 border border-card-border rounded p-3 bg-card">
+                <li
+                  key={it.id}
+                  className="flex items-center gap-3 border border-card-border rounded p-3 bg-card"
+                >
                   <div className="relative w-12 h-16 overflow-hidden rounded border border-card-border">
-                    <Image src={it.coverUrl} alt={it.title} fill className="object-cover book-image" />
+                    <Image
+                      src={it.coverUrl}
+                      alt={it.title}
+                      fill
+                      className="object-cover book-image"
+                    />
                   </div>
                   <div className="min-w-0">
-                    <Link href={`/book/${it.slug}`} className="text-sm font-medium hover:underline line-clamp-1">
+                    <Link
+                      href={`/book/${it.slug}`}
+                      className="text-sm font-medium hover:underline line-clamp-1"
+                    >
                       {it.title}
                     </Link>
                     <div className="text-xs text-muted line-clamp-1">
                       {it.author} • {it.format} • Qty {it.qty}
                     </div>
-                    <div className="text-xs text-fg font-semibold mt-0.5">${(it.price * it.qty).toFixed(2)}</div>
+                    <div className="text-xs text-fg font-semibold mt-0.5">
+                      ${(it.price * it.qty).toFixed(2)}
+                    </div>
                   </div>
                 </li>
               ))}
