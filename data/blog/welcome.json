@@ -1,0 +1,10 @@
+{
+  "slug": "welcome",
+  "title": "Welcome to Wiz Books",
+  "date": "2025-08-25",
+  "author": "Team Wiz",
+  "tags": ["announcement", "store"],
+  "coverUrl": "https://images.pexels.com/photos/3779678/pexels-photo-3779678.jpeg",
+  "readingMinutes": 3,
+  "html": "<p>Welcome! We built Wiz Books to be clean, fast, and distraction-free. Everything is in black &amp; white to keep attention on what matters: the books.</p><h2>What’s New</h2><ul><li>Smart search with typeahead</li><li>Curated collections like New Arrivals and Staff Picks</li><li>Kids’ Corner with challenges &amp; badges</li></ul><h2>How to Get Around</h2><p>Use the navbar, try <strong>/</strong> to open the command palette, and filter in the Shop view.</p><p>Happy reading!</p>"
+}

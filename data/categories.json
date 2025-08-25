@@ -1,0 +1,98 @@
+[
+  {
+    "id": "fiction",
+    "name": "Fiction",
+    "slug": "fiction",
+    "description": "Imaginative narratives and stories",
+    "imageUrl": "/fiction.png",
+    "bookCount": 152
+  },
+  {
+    "id": "non-fiction",
+    "name": "Non-Fiction",
+    "slug": "non-fiction", 
+    "description": "Factual books and real-world topics",
+    "imageUrl": "/non-fiction.png",
+    "bookCount": 89
+  },
+  {
+    "id": "mystery",
+    "name": "Mystery & Thriller",
+    "slug": "mystery",
+    "description": "Suspenseful and intriguing stories",
+    "imageUrl": "/mystery_and_thriller.png",
+    "bookCount": 76
+  },
+  {
+    "id": "science-fiction",
+    "name": "Science Fiction",
+    "slug": "science-fiction",
+    "description": "Futuristic and speculative fiction",
+    "imageUrl": "/ScienceFiction.png",
+    "bookCount": 64
+  },
+  {
+    "id": "fantasy",
+    "name": "Fantasy",
+    "slug": "fantasy",
+    "description": "Magical worlds and mythical creatures",
+    "imageUrl": "/fantasy.png",
+    "bookCount": 58
+  },
+  {
+    "id": "romance",
+    "name": "Romance",
+    "slug": "romance",
+    "description": "Love stories and romantic fiction",
+    "imageUrl": "/romance.png",
+    "bookCount": 94
+  },
+  {
+    "id": "young-adult",
+    "name": "Young Adult",
+    "slug": "young-adult",
+    "description": "Books for teenage readers",
+    "imageUrl": "/YoungAdult.png",
+    "bookCount": 87
+  },
+  {
+    "id": "children",
+    "name": "Children's Books",
+    "slug": "children",
+    "description": "Books for young readers",
+    "imageUrl": "/ChildrensBook.png",
+    "bookCount": 134
+  },
+  {
+    "id": "biography",
+    "name": "Biography & Memoir",
+    "slug": "biography",
+    "description": "Life stories and personal accounts",
+    "imageUrl": "/Biography.png",
+    "bookCount": 42
+  },
+  {
+    "id": "self-help",
+    "name": "Self-Help",
+    "slug": "self-help",
+    "description": "Personal development and improvement",
+    "imageUrl": "/SelfHelp.png",
+    "bookCount": 56
+  },
+  {
+    "id": "history",
+    "name": "History",
+    "slug": "history",
+    "description": "Historical accounts and analysis",
+    "imageUrl": "/History.png",
+    "bookCount": 38
+  },
+  {
+    "id": "business",
+    "name": "Business",
+    "slug": "business",
+    "description": "Business strategies and entrepreneurship",
+    "imageUrl": "/Business.png",
+    "bookCount": 31
+  }
+]
